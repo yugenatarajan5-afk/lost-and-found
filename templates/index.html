@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost and Found</title>
+    <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 15px; }
+    input, select, button { padding: 8px; font-size: 15px; }
+    form { margin-bottom: 15px; }
+</style>
+</head>
+<body>
+    <h1>Lost and Found</h1>
+    <form method="POST" action="/add">
+        <input type="text" name="name" placeholder="Item name" required><br><br>
+        <input type="text" name="description" placeholder="Description"><br><br>
+        <input type="text" name="location" placeholder="Location"><br><br>
+        <input type="date" name="date"><br><br>
+        <select name="status">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+        </select><br><br>
+        <button type="submit">Add Item</button>
+        </form>
+    <form method="GET" action="/">
+    <input type="text" name="q" placeholder="Search name or location">
+    <button type="submit">Search</button>
+    </form>
+        <h2>All Items</h2>
+    {% for item in items %}
+        <p><b>{{ item['name'] }}</b> - {{ item['status'] }} - {{ item['location'] }} - {{ item['date'] }}<br>{{ item['description'] }}</p>
+    <form method="POST" action="/delete/{{ item['id'] }}">
+    <button type="submit">Delete</button>
+</form>
+        {% endfor %}
+</body>
+</html>
