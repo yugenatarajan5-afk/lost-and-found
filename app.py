@@ -50,4 +50,26 @@ def delete(item_id):
     conn.commit()
     conn.close()
     return redirect('/')
+@app.route('/edit/<int:item_id>', methods=['GET', 'POST'])
+def edit(item_id):
+    conn = sqlite3.connect("lostfound.db")
+    conn.row_factory = sqlite3.Row
+    if request.method == 'POST':
+        conn.execute(
+            "UPDATE items SET name = ?, description = ?, location = ?, date = ?, status = ? WHERE id = ?",
+            (
+                request.form['name'],
+                request.form['description'],
+                request.form['location'],
+                request.form['date'],
+                request.form['status'],
+                item_id,
+            ),
+        )
+        conn.commit()
+        conn.close()
+        return redirect('/')
+    item = conn.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+    conn.close()
+    return render_template('edit.html', item=item)
 app.run()

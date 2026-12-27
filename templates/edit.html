@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Item</title>
+</head>
+<body>
+    <h1>Edit Item</h1>
+    <form method="POST">
+        <input type="text" name="name" value="{{ item['name'] }}" required><br><br>
+        <input type="text" name="description" value="{{ item['description'] }}"><br><br>
+        <input type="text" name="location" value="{{ item['location'] }}"><br><br>
+        <input type="date" name="date" value="{{ item['date'] }}"><br><br>
+        <select name="status">
+            <option value="lost" {% if item['status'] == 'lost' %}selected{% endif %}>Lost</option>
+            <option value="found" {% if item['status'] == 'found' %}selected{% endif %}>Found</option>
+        </select><br><br>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>
